@@ -6,7 +6,8 @@ class Solution {
                 st.add(s.charAt(i));
             }
             else{
-                if(st.peek()=='a'&&s.charAt(i)=='z'||st.peek()=='z'&&s.charAt(i)=='a'||st.peek()-'a'+1==s.charAt(i)-'a' || st.peek()-'a'-1==s.charAt(i)-'a'){
+                int diff = Math.abs(st.peek()-s.charAt(i));
+                if(diff==1||diff==25){
                     st.pop();
                 }
                 else {
