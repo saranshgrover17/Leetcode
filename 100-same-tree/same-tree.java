@@ -15,39 +15,15 @@
  */
 class Solution {
     public static boolean isSameTree(TreeNode p, TreeNode q) {
-        ArrayList<Integer> list1 = new ArrayList<>();
-        ArrayList<Integer> list2 = new ArrayList<>();
-        
-        list1 = traversal(p);
-        list2 = traversal(q);
-
-        return list1.equals(list2);
-    }
-
-    public static ArrayList<Integer> traversal(TreeNode root) {
-        ArrayList<Integer> list = new ArrayList<>();
-        Stack<TreeNode> st = new Stack<>();
-        st.add(root);
-        while(!st.empty()){
-            TreeNode curr = st.pop();
-            if(curr == null){
-                list.add(null);
-                continue;
-            }
-            list.add(curr.val);
-            if(curr.right!=null){
-                st.add(curr.right);
-            }
-            else if(curr.right==null){
-                st.add(null);
-            }
-            if(curr.left!=null){
-                st.add(curr.left);
-            }
-            else if(curr.left==null){
-                st.add(null);
-            }
+        if(p==null && q==null){
+            return true;
         }
-        return list;
+        if(p == null || q == null){
+            return false;
+        }
+        if(p.val!=q.val){
+            return false;
+        }
+        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
     }
 }
