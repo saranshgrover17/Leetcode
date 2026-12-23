@@ -10,10 +10,13 @@ class Solution {
                 fill++;
             }
         }
+        if(fill<=k){
+            return 0;
+        }
         int ans = 0;
         Arrays.sort(chara);
         int i = 0;
-        while (fill > k) {
+        while (i<=25&&fill != k) {
             if (chara[i] != 0) {
                 ans += chara[i];
                 fill--;
