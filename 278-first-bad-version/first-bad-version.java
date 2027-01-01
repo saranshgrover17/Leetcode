@@ -10,7 +10,7 @@ public class Solution extends VersionControl {
             if(isBadVersion(mid)){
                 j = mid;
             }
-            else if(!isBadVersion(mid)){
+            else{
                 i = mid + 1;
             }
         }
